@@ -1,0 +1,11 @@
+services:
+  zee-recommender:
+    build: .
+    container_name: zee-movie-recommender
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DATA_DIR=/app/data/raw
+    restart: unless-stopped
